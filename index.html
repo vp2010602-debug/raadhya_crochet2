@@ -163,6 +163,11 @@ function showAdminTab(id){document.querySelectorAll(".admin-tab").forEach(t=>t.c
 function sparkle(x,y,icon="✨"){let s=document.createElement("span");s.className="sparkle";s.innerText=icon;s.style.left=x+"px";s.style.top=y+"px";document.body.appendChild(s);setTimeout(()=>s.remove(),750)}document.addEventListener("mousemove",e=>sparkle(e.clientX,e.clientY));document.addEventListener("touchmove",e=>{let t=e.touches[0];sparkle(t.clientX,t.clientY,Math.random()>.5?"✨":"🦋")},{passive:true});
 setInterval(()=>{loveNote.innerText=["💗 Every stitch is made with love.","🎀 Custom gifts made specially for you.","🧶 Tiny yarn, big happiness.","🦋 Cute charms for cute people."][Math.floor(Math.random()*4)]},3500)
 renderProducts();renderReviews();renderCoupons();renderOrders();updateCart();
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    document.getElementById("loader").style.display = "none";
+  }, 1200);
+});
 </script>
 </body>
 </html>
